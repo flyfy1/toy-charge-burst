@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { MoreMenu } from './components/MoreMenu'
 import { applyMeta, t } from './i18n'
 import { startAnalytics, track } from './analytics'
-import { landing, trackLanding } from './share'
+import { arrive, landing, trackLanding } from './share'
 import { Tag } from './components/Tag'
 import { Hint } from './components/Hint'
 import { startGame } from './game'
@@ -14,6 +14,8 @@ export default function App() {
     applyMeta('charge')
     startAnalytics('charge')
     trackLanding()
+    // a portal visit (skip's stone that hit a fish): a tag where a challenger's would sit, on the fish's sea-glass slip
+    arrive('charge', ['top-14', 'bg-[#DDF3EE] text-[#0F3436] font-medium'])
     return startGame(ref.current!, () => {
       setTouched(true)
       track('play_start')
